@@ -2,7 +2,17 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createAdminAssignment, getAdminContent } from '../auth/session';
 
-const DEPARTMENT_OPTIONS = ['OPERATING', 'ENGINEERING', 'PERSONNEL'];
+const DEPARTMENT_OPTIONS = [
+  'Electrical (G)',
+  'Operating',
+  'Engineering',
+  'Personal',
+  'Commercial',
+  'Mechanical',
+  'Accounts',
+  'Store',
+  'S&T',
+];
 
 export default function AdminAssignmentsPage() {
   const [content, setContent] = useState(getAdminContent);
