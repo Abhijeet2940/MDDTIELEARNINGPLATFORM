@@ -63,9 +63,15 @@ export default function RegisterPage() {
               <span>Department</span>
               <select name="department" required defaultValue="">
                 <option value="" disabled>Select department</option>
-                <option value="OPERATING">OPERATING</option>
-                <option value="ENGINEERING">ENGINEERING</option>
-                <option value="PERSONNEL">PERSONNEL</option>
+                <option value="Electrical (G)">Electrical (G)</option>
+                <option value="Operating">Operating</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Personal">Personal</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Accounts">Accounts</option>
+                <option value="Store">Store</option>
+                <option value="S&T">S&amp;T</option>
               </select>
             </label>
             <AuthInput label="Designation" type="text" name="designation" required />
