@@ -411,9 +411,15 @@ export default function AdminCoursesPage() {
               <select name="department" required defaultValue="">
                 <option value="" disabled>Select a department</option>
                 <option value="General">GENERAL (all departments)</option>
-                <option value="OPERATING">OPERATING</option>
-                <option value="ENGINEERING">ENGINEERING</option>
-                <option value="PERSONNEL">PERSONNEL</option>
+                <option value="Electrical (G)">Electrical (G)</option>
+                <option value="Operating">Operating</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Personal">Personal</option>
+                <option value="Commercial">Commercial</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Accounts">Accounts</option>
+                <option value="Store">Store</option>
+                <option value="S&amp;T">S&amp;T</option>
               </select>
             </label>
           </div>
