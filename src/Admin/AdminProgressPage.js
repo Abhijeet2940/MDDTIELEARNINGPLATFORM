@@ -21,6 +21,12 @@ export default function AdminProgressPage() {
   const [learners, setLearners] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [passwordLearnerId, setPasswordLearnerId] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [passwordNotice, setPasswordNotice] = useState('');
+  const [updatingPassword, setUpdatingPassword] = useState(false);
 
   useEffect(() => {
     apiRequest('/api/v1/admin/users?page=0&size=100')
@@ -51,6 +57,32 @@ export default function AdminProgressPage() {
 
     return { total, average, onTrack, atRisk };
   }, [departmentLearners]);
+
+  const setLearnerPassword = async (event, learner) => {
+    event.preventDefault();
+    setPasswordError('');
+    setPasswordNotice('');
+    if (newPassword !== confirmPassword) {
+      setPasswordError('Passwords do not match.');
+      return;
+    }
+
+    setUpdatingPassword(true);
+    try {
+      await apiRequest(`/api/v1/admin/users/${learner.id}/password`, {
+        method: 'PATCH',
+        body: { password: newPassword },
+      });
+      setPasswordNotice(`Password updated for ${learner.name}. Give the new password to the learner securely.`);
+      setPasswordLearnerId('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (requestError) {
+      setPasswordError(requestError.message || 'Unable to update the learner password.');
+    } finally {
+      setUpdatingPassword(false);
+    }
+  };
 
   return (
     <section className="admin-page" aria-labelledby="progress-heading">
@@ -99,6 +131,8 @@ export default function AdminProgressPage() {
 
       {loading ? <p>Loading learner profiles…</p> : null}
       {error ? <p className="portal-message portal-message--error" role="alert">{error}</p> : null}
+      {passwordError ? <p className="portal-message portal-message--error" role="alert">{passwordError}</p> : null}
+      {passwordNotice ? <p className="portal-message portal-message--success" role="status">{passwordNotice}</p> : null}
 
       {!loading && !error && visibleLearners.length ? (
         <div className="admin-learner-list">
@@ -174,6 +208,39 @@ export default function AdminProgressPage() {
                       ))}
                     </ul>
                   ) : <p>No certificates issued</p>}
+                </div>
+
+                <div className="admin-learner-card__password">
+                  {learner.status === 'PENDING_ACTIVATION' ? (
+                    <p>Activate this account before setting a password.</p>
+                  ) : passwordLearnerId === learner.id ? (
+                    <form className="portal-form" onSubmit={(event) => setLearnerPassword(event, learner)}>
+                      <label className="portal-field">
+                        <span>New password for {learner.name}</span>
+                        <input type="password" autoComplete="new-password" minLength="12" maxLength="72"
+                          value={newPassword} onChange={(event) => setNewPassword(event.target.value)} required />
+                      </label>
+                      <label className="portal-field">
+                        <span>Confirm new password</span>
+                        <input type="password" autoComplete="new-password" minLength="12" maxLength="72"
+                          value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required />
+                      </label>
+                      <div className="admin-request__actions">
+                        <button className="portal-button portal-button--outline" type="button"
+                          onClick={() => { setPasswordLearnerId(''); setPasswordError(''); setNewPassword(''); setConfirmPassword(''); }}>
+                          Cancel
+                        </button>
+                        <button className="portal-button portal-button--primary" type="submit" disabled={updatingPassword}>
+                          {updatingPassword ? 'Updating…' : 'Set password'}
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <button className="portal-button portal-button--outline" type="button"
+                      onClick={() => { setPasswordLearnerId(learner.id); setPasswordError(''); setPasswordNotice(''); }}>
+                      Set learner password
+                    </button>
+                  )}
                 </div>
               </article>
             );
