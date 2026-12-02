@@ -5,35 +5,50 @@ const LEARNERS_KEY = 'mddti-learners';
 const ADMIN_CONTENT_KEY = 'mddti-admin-content';
 const ACTIVITY_TOTAL = 4;
 
-export const DEPARTMENT_OPTIONS = ['OPERATING', 'ENGINEERING', 'PERSONNEL'];
+export const DEPARTMENT_OPTIONS = [
+  'Electrical (G)',
+  'Operating',
+  'Engineering',
+  'Personal',
+  'Commercial',
+  'Mechanical',
+  'Accounts',
+  'Store',
+  'S&T',
+];
 
 export function normalizeDepartment(value) {
-  const normalized = String(value || '').trim().toUpperCase();
-  if (normalized === 'OPERATIONS') return 'OPERATING';
-  if (normalized === 'COMMERCIAL') return 'PERSONNEL';
-  if (normalized === 'SIGNALS') return 'ENGINEERING';
-  return DEPARTMENT_OPTIONS.includes(normalized) ? normalized : 'OPERATING';
+  const normalized = String(value || '').trim();
+  const upper = normalized.toUpperCase();
+  if (upper === 'OPERATING' || upper === 'OPERATIONS') return 'Operating';
+  if (upper === 'COMMERCIAL') return 'Commercial';
+  if (upper === 'ENGINEERING') return 'Engineering';
+  if (upper === 'PERSONNEL') return 'Personal';
+  if (upper === 'SIGNALS' || upper === 'S&T') return 'S&T';
+  const exactMatch = DEPARTMENT_OPTIONS.find((department) => department.toUpperCase() === upper);
+  if (exactMatch) return exactMatch;
+  return DEPARTMENT_OPTIONS[0];
 }
 
 const DEFAULT_LEARNERS = [
-  { name: 'MDDTI Trainee', email: 'trainee@mddti.test', employeeId: 'DEMO-001', department: 'OPERATING', designation: 'Trainee', role: 'LEARNER' },
-  { name: 'Ravi Kumar', email: 'ravi.kumar@mddti.test', employeeId: 'DEMO-002', department: 'ENGINEERING', designation: 'Trainee', role: 'LEARNER' },
-  { name: 'Priya Nair', email: 'priya.nair@mddti.test', employeeId: 'DEMO-003', department: 'PERSONNEL', designation: 'Trainee', role: 'LEARNER' },
+  { name: 'MDDTI Trainee', email: 'trainee@mddti.test', employeeId: 'DEMO-001', department: 'Electrical (G)', designation: 'Trainee', role: 'LEARNER' },
+  { name: 'Ravi Kumar', email: 'ravi.kumar@mddti.test', employeeId: 'DEMO-002', department: 'Mechanical', designation: 'Trainee', role: 'LEARNER' },
+  { name: 'Priya Nair', email: 'priya.nair@mddti.test', employeeId: 'DEMO-003', department: 'Accounts', designation: 'Trainee', role: 'LEARNER' },
 ];
 
 const DEFAULT_PORTAL_DATA = {
   'trainee@mddti.test': {
-    profile: { name: 'MDDTI Trainee', email: 'trainee@mddti.test', employeeId: 'DEMO-001', department: 'OPERATING', designation: 'Trainee', batch: '2026-A', phone: '' },
+    profile: { name: 'MDDTI Trainee', email: 'trainee@mddti.test', employeeId: 'DEMO-001', department: 'Electrical (G)', designation: 'Trainee', batch: '2026-A', phone: '' },
     completedLessons: [],
     assessment: null,
   },
   'ravi.kumar@mddti.test': {
-    profile: { name: 'Ravi Kumar', email: 'ravi.kumar@mddti.test', employeeId: 'DEMO-002', department: 'ENGINEERING', designation: 'Trainee', batch: '2026-A', phone: '' },
+    profile: { name: 'Ravi Kumar', email: 'ravi.kumar@mddti.test', employeeId: 'DEMO-002', department: 'Mechanical', designation: 'Trainee', batch: '2026-A', phone: '' },
     completedLessons: ['safety', 'communication'],
     assessment: { score: 2, total: 3 },
   },
   'priya.nair@mddti.test': {
-    profile: { name: 'Priya Nair', email: 'priya.nair@mddti.test', employeeId: 'DEMO-003', department: 'PERSONNEL', designation: 'Trainee', batch: '2026-A', phone: '' },
+    profile: { name: 'Priya Nair', email: 'priya.nair@mddti.test', employeeId: 'DEMO-003', department: 'Accounts', designation: 'Trainee', batch: '2026-A', phone: '' },
     completedLessons: ['safety'],
     assessment: { score: 1, total: 3 },
   },
