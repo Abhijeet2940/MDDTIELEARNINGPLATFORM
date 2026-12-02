@@ -7,7 +7,7 @@ export function AuthFrame({ eyebrow, title, description, children }) {
       <aside className="portal-auth__story">
         <Link className="portal-auth__brand" to="/" aria-label="MDDTI home">
           <img src={indianRailways} alt="Indian Railways" />
-          <span>Mddti <strong>Sealdah</strong></span>
+          <span>MDDTI <strong>Sealdah</strong></span>
         </Link>
         <div className="portal-auth__story-copy">
           <p className="portal-kicker">Training, built around service</p>
