@@ -1,35 +1,17 @@
-import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
-import { getHomePath, getSession } from '../auth/session';
-import { AuthFrame, AuthInput } from './AuthLayout';
+import { Link } from 'react-router-dom';
+import { AuthFrame } from './AuthLayout';
 
 export default function ForgotPasswordPage() {
-  const [submitted, setSubmitted] = useState(false);
-
-  if (getSession()) return <Navigate to={getHomePath()} replace />;
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setSubmitted(true);
-  };
-
   return (
     <AuthFrame
       eyebrow="Account help"
-      title="Reset your password"
-      description="Enter the email address associated with your learner profile."
+      title="Contact your administrator"
+      description="For security, password changes are handled by an administrator."
     >
-      {submitted ? (
-        <div className="portal-message portal-message--success" role="status">
-          <strong>Request received</strong>
-          <span>This prototype does not send email. In a connected portal, reset instructions would be sent if the account exists.</span>
-        </div>
-      ) : (
-        <form className="portal-form" onSubmit={handleSubmit}>
-          <AuthInput label="Email address" type="email" name="email" autoComplete="email" required />
-          <button className="portal-button portal-button--primary" type="submit">Continue</button>
-        </form>
-      )}
+      <div className="portal-message" role="status">
+        <strong>Need a new password?</strong>
+        <span>Ask your administrator to set a new password for your learner account. They can do this from the Learner Progress page.</span>
+      </div>
       <p className="portal-auth__switch"><Link to="/login">Return to sign in</Link></p>
     </AuthFrame>
   );
